@@ -56,9 +56,9 @@
                   <String fx:value="component-Background" />
                </styleClass>
             </Label>
-            <DatePicker fx:id="dateBox" disable="true" editable="true" onAction="#updateTimes" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <ComboBox fx:id="timeBox" disable="true" editable="true" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <ComboBox fx:id="userChoiceBox" editable="true" onAction="#updateDates" prefWidth="150.0" GridPane.columnIndex="1" />
+            <DatePicker fx:id="dateBox" disable="true" onAction="#updateTimes" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <ComboBox fx:id="timeBox" disable="true" prefWidth="150.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <ComboBox fx:id="userChoiceBox" onAction="#updateDates" prefWidth="150.0" GridPane.columnIndex="1" />
          </children>
       </GridPane>
       <HBox alignment="CENTER_LEFT" spacing="25.0">

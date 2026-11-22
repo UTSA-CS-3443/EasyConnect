@@ -80,6 +80,7 @@ public class AppointmentCreationController {
         LocalDate date = dateBox.getValue();
         if (date == null || chosenUser == null) {
             timeBox.setDisable(true);
+
             return;
         }
 
@@ -135,7 +136,6 @@ public class AppointmentCreationController {
         }
         //String pId, String dId, String d, String t
         Appointment appointment = new Appointment(patient.getId(), doctor.getId(), dateStr, timeStr);
-
         if(!patient.getAppointments().contains(appointment)) {
             patient.getAppointments().add(appointment);
         }
