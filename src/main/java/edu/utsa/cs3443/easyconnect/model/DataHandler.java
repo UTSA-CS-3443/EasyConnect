@@ -56,6 +56,7 @@ public class DataHandler {
             saveMedications();
             saveAppointments();
             saveNotes();
+            savePayments();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -543,20 +544,18 @@ public class DataHandler {
         return false;
     }
 
-    /* Do later
-    public void savePayment(){
+    /**
+     * Saves all payment data to the payment file. Uses the ToCSV method.
+     *
+     * @throws IOException if the writer encounters any issues.
+     */
+    public void savePayments() throws IOException {
         BufferedWriter writer = new BufferedWriter(new FileWriter(paymentFile));
         for(Patient p: patients) {
-            for(Payment payment: p.getPayment()){
-
-            }
+            Payment payment = p.getPayment();
+            writer.write(payment.toCSV());
+            writer.newLine();
         }
-
-
+        writer.close();
     }
-*/
-
-
-
-
 }

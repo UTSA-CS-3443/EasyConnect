@@ -44,6 +44,8 @@ public class PatientDashboardController {
             Payment payment = patient.getPayment();
             if(payment != null){
                 String date = payment.getDate();
+                System.out.println(today);
+                System.out.println(date);
                 if(today.compareTo(date) <= 0) {
                     String amount = "" + payment.getAmount();
                     paymentAmountLabel.setText(amount);

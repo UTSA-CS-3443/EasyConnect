@@ -42,7 +42,7 @@ public class Patient extends User implements toCSV {
         return medications;
     }
     public Appointment getFirstAppointment() {
-        if(appointments != null || appointments.isEmpty()){
+        if(appointments == null || appointments.isEmpty()){
             return null;
         }
         return appointments.get(0);
@@ -76,7 +76,6 @@ public class Patient extends User implements toCSV {
     public void makePayment(double p){
         if(p <= 0){
             throw new IllegalArgumentException("Payment must be greater than 0");
-
         }
         if(p > payment.getAmount()){
             throw new IllegalArgumentException("Payment is more than the balance due");
@@ -84,25 +83,15 @@ public class Patient extends User implements toCSV {
         payment.setAmount(payment.getAmount()-p);
         //Note use toCSV
     }
-
-
-
     public String toCSV(){
         //id,userType,name,password,email,address,gender,dateOfBirth,phoneNumber,balance
         double balance = (payment == null) ? 0.0 : payment.getAmount();
         return getId() + ",patient," + getName() + "," + getPassword() + "," + getEmail() + "," + getAddress() + "," + getGender() + "," + getDateOfBirth() + "," + getPhoneNumber() + "," + balance;
     }
     public Medication getFirstMedication(){
-        if(medications != null || medications.isEmpty()){
+        if(medications == null || medications.isEmpty()){
             return null;
         }
         return medications.get(0);
     }
-
-
-
-
-
-
-
 }
