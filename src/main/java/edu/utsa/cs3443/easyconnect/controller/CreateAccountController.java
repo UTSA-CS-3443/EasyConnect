@@ -21,7 +21,7 @@ public class CreateAccountController {
 SceneManager sceneManager = SceneManager.getInstance();
 DataHandler dataHandler = Session.getInstance().getDataHandler();
 
-private static final DateTimeFormatter normDate = DateTimeFormatter.ofPattern("MM-dd-yyyy").withResolverStyle(ResolverStyle.STRICT);
+private static final DateTimeFormatter normDate = DateTimeFormatter.ofPattern("MM-dd-uuuu").withResolverStyle(ResolverStyle.STRICT);
 
 @FXML private void onCreateAccount(){
     String name = nameField.getText().trim();
