@@ -52,7 +52,11 @@ public class PatientDashboardController {
         }
 
         Payment payment = patient.getPayment();
-
+        if (payment == null || payment.getAmount() == 0) {
+            paymentAmountLabel.setText("$0.00");
+            paymentDueLabel.setText("No payment due");
+            return;
+        }
         if(payment != null && payment.getAmount() > 0) {
             System.out.println("comparing");
             String date = payment.getDate();
