@@ -33,7 +33,18 @@ private static final DateTimeFormatter normDate = DateTimeFormatter.ofPattern("M
     String confirm = confirmPasswordField.getText().trim();
     String gender = genderBox.getSelectionModel().getSelectedItem().toString();
 
+    //String name, String email, String password, String confirm, String phone, String address, String gender, String dob
+    String validationError = validate(name,email,password,confirm,phone,address,gender,dob);
+    if(validationError != null){
+        if(errorLabel != null){
+            errorLabel.setText(validationError);
+        }
+        return;
+    }
 
+    if(errorLabel != null){
+        errorLabel.setText("");
+    }
 
 
     //id,name,password,email,address,gender,dateOfBirth,phoneNumber,balance
