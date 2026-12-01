@@ -553,8 +553,10 @@ public class DataHandler {
         BufferedWriter writer = new BufferedWriter(new FileWriter(paymentFile));
         for(Patient p: patients) {
             Payment payment = p.getPayment();
-            writer.write(payment.toCSV());
-            writer.newLine();
+            if(payment != null) {
+                writer.write(payment.toCSV());
+                writer.newLine();
+            }
         }
         writer.close();
     }

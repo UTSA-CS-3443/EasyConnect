@@ -57,7 +57,7 @@ public class PatientDashboardController {
             paymentDueLabel.setText("No payment due");
             return;
         }
-        if(payment != null && payment.getAmount() > 0) {
+        else if(payment != null && payment.getAmount() > 0) {
             System.out.println("comparing");
             String date = payment.getDate();
             String today = LocalDate.now().toString();
