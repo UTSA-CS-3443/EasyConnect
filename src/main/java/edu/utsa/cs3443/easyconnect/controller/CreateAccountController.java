@@ -21,7 +21,7 @@ public class CreateAccountController {
 SceneManager sceneManager = SceneManager.getInstance();
 DataHandler dataHandler = Session.getInstance().getDataHandler();
 
-private static final DateTimeFormatter normDate = DateTimeFormatter.ofPattern("MM-dd-YYYY").withResolverStyle(ResolverStyle.STRICT);
+private static final DateTimeFormatter normDate = DateTimeFormatter.ofPattern("MM-dd-yyyy").withResolverStyle(ResolverStyle.STRICT);
 
 @FXML private void onCreateAccount(){
     String name = nameField.getText().trim();
@@ -31,7 +31,8 @@ private static final DateTimeFormatter normDate = DateTimeFormatter.ofPattern("M
     String dob = dobField.getText().trim();
     String address = addressField.getText().trim();
     String confirm = confirmPasswordField.getText().trim();
-    String gender = genderBox.getSelectionModel().getSelectedItem().toString();
+    String selectedGender = genderBox.getSelectionModel().getSelectedItem();
+    String gender = selectedGender != null ? selectedGender.trim() : "";
 
     //String name, String email, String password, String confirm, String phone, String address, String gender, String dob
     String validationError = validate(name,email,password,confirm,phone,address,gender,dob);
