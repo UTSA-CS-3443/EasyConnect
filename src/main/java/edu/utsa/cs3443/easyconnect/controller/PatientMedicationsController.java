@@ -7,11 +7,18 @@ import javafx.scene.layout.VBox;
 
 import java.util.ArrayList;
 
+/**
+ * Shows the patient their current medications. Provides them as a list
+ */
 public class PatientMedicationsController {
     private final Session session = Session.getInstance();
     @FXML
     private VBox medicationList;
 
+    /**
+     * Initializes the medication list with all of the patient's current medications.
+     * Shows dosages and frequencies as well.
+     */
     @FXML private void initialize() {
         medicationList.getChildren().clear();
         Patient patient = (Patient) session.getCurrentUser();
@@ -26,6 +33,11 @@ public class PatientMedicationsController {
         }
     }
 
+    /**
+     * Creates a row for a medication to be displayed.
+     *
+     * @param text the text in the row.
+     */
     private void createRow(String text){
         Label row  = new Label(text);
         row.setStyle("-fx-font-family: 'JetBrains Mono'; -fx-font-size: 13px;");

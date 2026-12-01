@@ -39,7 +39,7 @@ public class SceneManager {
         String fxml = role.equals("doctor") ? "doctorLogin.fxml" : "patientLogin.fxml";
         FXMLLoader loader = new FXMLLoader(getClass().getResource(FXML_PATH+fxml));
         Parent root = loadFile(loader);
-        loginController lC = loader.getController();
+        LoginController lC = loader.getController();
         lC.setRole(role);
         stage.setScene(newScene(root));
 

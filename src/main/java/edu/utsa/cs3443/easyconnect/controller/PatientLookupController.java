@@ -6,6 +6,9 @@ import edu.utsa.cs3443.easyconnect.model.DataHandler;
 import edu.utsa.cs3443.easyconnect.model.Patient;
 import javafx.scene.control.TextArea;
 
+/**
+ * Allows doctors to look up patients and display their information.
+ */
 public class PatientLookupController {
     @FXML
     private ListView<String> patientNamesList; //Will display patient names in the fxml view
@@ -16,6 +19,9 @@ public class PatientLookupController {
     private final DataHandler dataHandler = Session.getDataHandler(); //Gets the shared DataHandler to access the loaded patient records
 
 
+    /**
+     * Initializes the patients the doctor can look up.
+     */
     @FXML
     public void initialize() {
         for (Patient patient : dataHandler.getPatients()) { //Gets the loaded patient list and gets each Patient object
@@ -23,6 +29,9 @@ public class PatientLookupController {
         }
     }
 
+    /**
+     * When a patient is selected, their information is shown in the bottom box.
+     */
     @FXML
     public void onPatientSelected() {
         int index = patientNamesList.getSelectionModel().getSelectedIndex(); //Gets the selected row position

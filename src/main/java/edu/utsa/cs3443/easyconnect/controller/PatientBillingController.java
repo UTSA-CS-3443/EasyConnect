@@ -8,6 +8,10 @@ import edu.utsa.cs3443.easyconnect.model.Payment;
 
 import java.io.IOException;
 
+/**
+ * This screen allows patients to pay off their bill and clear their balance.
+ * It shows upcoming payment dates and the balanced owed.
+ */
 public class PatientBillingController {
     @FXML private Label balanceDueLabel;
     @FXML private Label dueDateLabel;
@@ -16,12 +20,19 @@ public class PatientBillingController {
     private Patient patient;
     private Session session;
 
+    /**
+     * Initializes the payment info schown on the screen.
+     */
     @FXML private void initialize() {
         session = Session.getInstance();
         patient = (Patient) session.getCurrentUser();
         showPayment();
     }
 
+    /**
+     * Allows the patient to pay off their balance.
+     * Updates the info shown to reflect.
+     */
     @FXML private void makePayment(){
         Payment payment = patient.getPayment();
         if(payment == null){
@@ -37,6 +48,9 @@ public class PatientBillingController {
         }
     }
 
+    /**
+     * Updates the info shown on the screen. Reflects the current user's outstanding balance and payment due date.
+     */
     private void showPayment() {
         Payment payment = patient.getPayment();
         if (payment == null || payment.getAmount() == 0) {

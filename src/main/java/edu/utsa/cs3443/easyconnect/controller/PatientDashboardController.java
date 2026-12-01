@@ -6,6 +6,10 @@ import edu.utsa.cs3443.easyconnect.model.Payment;
 import javafx.scene.control.Label;
 import javafx.fxml.FXML;
 import java.time.LocalDate;
+
+/**
+ * The main screen of the patient. Displays relevant information and allows for quick actions.
+ */
 public class PatientDashboardController {
     private final SceneManager sceneManager = SceneManager.getInstance();
     @FXML private Label appointmentsLabel;
@@ -15,21 +19,35 @@ public class PatientDashboardController {
 
     private Session session;
 
+    /**
+     * Updates the quick action info for the current patient.
+     */
     @FXML
     public void initialize(){
         session = Session.getInstance();
         showQuickActions();
     }
 
+    /**
+     * Quick action for letting patients fill out a form.
+     */
     @FXML
     public void onFillOutForm(){
         sceneManager.navigateScreen("patientForm.fxml");
     }
+
+    /**
+     * Quick action for scheduling appointments.
+     */
     @FXML
     public void onScheduleAppointment(){
         sceneManager.navigateScreen("appointments.fxml");
     }
 
+    /**
+     * Fills out the info on the quick action boxes.
+     * Shows the next appointment, outstanding balance, and current medications.
+     */
     private void showQuickActions() {
         Patient patient = (Patient) session.getCurrentUser();
         Appointment firstAppointment = patient.getFirstAppointment();

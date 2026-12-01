@@ -5,10 +5,17 @@ import javafx.scene.layout.VBox;
 import edu.utsa.cs3443.easyconnect.model.Note;
 import edu.utsa.cs3443.easyconnect.model.Patient;
 import java.util.ArrayList;
+
+/**
+ * Shows the patient all of their current notes from doctors.
+ */
 public class PatientRecomendationController {
 
     @FXML private VBox recommendationList;
 
+    /**
+     * Initializes the text in the notes.
+     */
     @FXML
     public void initialize() {
         Session session = Session.getInstance();
@@ -27,6 +34,12 @@ public class PatientRecomendationController {
 
     }
 
+    /**
+     * Creates a row for the note to be displayed.
+     *
+     * @param text the text to be shown.
+     * @return the label to be shown.
+     */
     private Label createLabel(String text){
         Label label = new Label("• "+ text);
         label.setWrapText(true);

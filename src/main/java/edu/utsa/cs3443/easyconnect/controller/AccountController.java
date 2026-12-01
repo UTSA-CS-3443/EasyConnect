@@ -6,7 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
 /**
- * This screen
+ * This screen handles Account attributes and user information
  */
 public class AccountController {
     @FXML private Label nameLabel;
@@ -18,6 +18,9 @@ public class AccountController {
     @FXML private Label genderLabel;
     @FXML private Label dateOfBirthLabel;
 
+    /**
+     * Initializes the text shown in the account fields
+     */
     @FXML
     public void initialize() {
         User user = Session.getInstance().getCurrentUser();
@@ -25,7 +28,7 @@ public class AccountController {
             return;
         }
 
-        idTitleLabel.setText(user instanceof Doctor ? "Doctor ID" : "User ID");
+        idTitleLabel.setText(user instanceof Doctor ? "Doctor ID" : "Patient ID");
         nameLabel.setText(user.getName());
         idLabel.setText(user.getId());
         emailLabel.setText(user.getEmail());

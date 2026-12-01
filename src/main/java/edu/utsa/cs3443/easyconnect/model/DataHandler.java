@@ -35,8 +35,20 @@ public class DataHandler {
         return patients;
     }
 
+    /**
+     * Returns a list of loaded doctors.
+     *
+     * @return the doctor list
+     */
     public ArrayList<Doctor> getDoctors() {return doctors;}
 
+    /**
+     * Finds a user with the given credentials for the purpose of logging in.
+     *
+     * @param email
+     * @param password
+     * @return the valid user if found. {@code null} if otherwise.
+     */
     public User findUsers(String email, String password){
         for(User user : users){
             if(user.getEmail().equals(email) && user.getPassword().equals(password)){
@@ -180,6 +192,12 @@ public class DataHandler {
         doctors.set(findDoctor(d.getId()), d);
     }
 
+    /**
+     * Gets the payment for the user with the given ID
+     *
+     * @param id
+     * @return a Payment object
+     */
     private Payment findPayment(String id) {
         try (BufferedReader br = new BufferedReader(new FileReader("data/payment.csv"))) {
             String line;
@@ -529,12 +547,24 @@ public class DataHandler {
         }
     }
 
+    /**
+     * Creates a new patient ID when creating a new user.
+     *
+     * @return the new patient ID
+     */
     public String createPatientId(){
         String id = patients.get(patients.size() -1).getId();
         int idInt = Integer.parseInt(id) + 1;
         id =  Integer.toString(idInt);
         return id;
     }
+
+    /**
+     * Checks if a given email exists within another user.
+     *
+     * @param email the mail to check
+     * @return {@code true} if it does, and {@code false} if it does not.
+     */
     public boolean emailExists(String email){
         for(User u: users) {
             if(u.getEmail().equalsIgnoreCase(email)){

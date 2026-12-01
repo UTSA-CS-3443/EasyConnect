@@ -32,6 +32,10 @@ import java.time.Month;
 import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 
+/**
+ * This controller handles the appointment screen.
+ * It has a whole calendar display with month and year choices, and scheduling appointment capabilities.
+ */
 public class AppointmentController {
 
     @FXML ComboBox<String> monthBox;
@@ -45,6 +49,9 @@ public class AppointmentController {
     private final String[] days = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
     private final String[] months = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 
+    /**
+     * Initializes the boxes and calendar
+     */
     @FXML
     public void initialize() {
         for (Month m : Month.values()) {
@@ -67,6 +74,13 @@ public class AppointmentController {
         updateCalendar();
     }
 
+    /**
+     * Launches the appointment creation window when the "Schedule Appointment" button is clicked
+     * It creates a pop-up window that supersedes the main one.
+     *
+     * @param e the event
+     * @throws IOException if there are any errors loading the appointment creation screen
+     */
     @FXML
     public void onScheduleAppointmentButtonClick(ActionEvent e) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/edu/utsa/cs3443/easyconnect/layouts/appointmentCreation.fxml"));
@@ -78,8 +92,14 @@ public class AppointmentController {
         stage.initOwner(calendar.getScene().getWindow());
         stage.setScene(new Scene(root));
         stage.showAndWait();
+
+        updateCalendar();
     }
 
+    /**
+     * Updates the calendar with the correct dates and days of the week for the chosen month.
+     * Also fills out the calendar with the current user's appointments
+     */
     private void updateCalendar() {
 
         calendar.getChildren().clear();
@@ -142,6 +162,13 @@ public class AppointmentController {
         }
     }
 
+    /**
+     * Whenever the user clicks on the calendar, it chooses the day they clicked on and shows any relevant appointments.
+     *
+     * @param anchor the day the user clicked on
+     * @param date the date clicked
+     * @param appointments the current user's appointments
+     */
     private void showDayInfo(Label anchor, LocalDate date, ArrayList<Appointment> appointments) {
         VBox box = new VBox(4);
         box.setPadding(new Insets(10));
@@ -187,67 +214,5 @@ public class AppointmentController {
         }
         box.setLayoutX(Math.max(0, x));
         box.setLayoutY(Math.max(0, y));
-    }
-
-    @FXML
-    private void openCreateAppointment() {
-        Stage stage = new Stage();
-        stage.setTitle("New Appointment");
-        stage.initModality(Modality.APPLICATION_MODAL);
-        stage.initOwner(calendar.getScene().getWindow());
-
-        DatePicker datePicker = new DatePicker(LocalDate.now());
-
-        ComboBox<String> timeBox = new ComboBox<>();
-        for (LocalTime t = LocalTime.of(8, 0); t.isBefore(LocalTime.of(17, 30)); t = t.plusMinutes(30)) {
-            timeBox.getItems().add(t.toString());          // 08:00, 08:30, ...
-        }
-        timeBox.setPromptText("Select time");
-
-        TextField notesField = new TextField();
-        notesField.setPromptText("Reason / notes");
-
-        Label error = new Label();
-        error.setStyle("-fx-text-fill: red;");
-
-        Button save = new Button("Save");
-        Button cancel = new Button("Cancel");
-        cancel.setOnAction(e -> stage.close());
-
-        save.setOnAction(e -> {
-            if (datePicker.getValue() == null || timeBox.getValue() == null) {
-                error.setText("Please choose a date and time.");
-                return;
-            }
-
-            String date = datePicker.getValue().toString();    // yyyy-MM-dd, matches your calendar
-            String time = timeBox.getValue();
-            String notes = notesField.getText();
-
-            // TODO: build your Appointment and add it to the current user's list.
-            // Appointment appt = new Appointment(date, time, notes);
-            // Session session = Session.getInstance();
-            // if (session.isPatient()) ((Patient) session.getCurrentUser()).getAppointments().add(appt);
-            // else ((Doctor) session.getCurrentUser()).getAppointments().add(appt);
-
-            stage.close();
-            updateCalendar();      // redraw so the new date gets highlighted
-        });
-
-        GridPane form = new GridPane();
-        form.setHgap(10);
-        form.setVgap(10);
-        form.addRow(0, new Label("Date:"), datePicker);
-        form.addRow(1, new Label("Time:"), timeBox);
-        form.addRow(2, new Label("Notes:"), notesField);
-
-        HBox buttons = new HBox(10, save, cancel);
-        buttons.setAlignment(Pos.CENTER_RIGHT);
-
-        VBox root = new VBox(15, form, error, buttons);
-        root.setPadding(new Insets(20));
-
-        stage.setScene(new Scene(root));
-        stage.showAndWait();
     }
 }

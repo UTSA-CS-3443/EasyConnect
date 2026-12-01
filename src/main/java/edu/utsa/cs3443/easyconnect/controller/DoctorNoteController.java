@@ -10,6 +10,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
+/**
+ * This screen allows doctors to write notes for patients.
+ * They specify the patient ID and provide the body of the note.
+ */
 public class DoctorNoteController {
     @FXML private TextField patientField;
     @FXML private TextField doctorIdField;
@@ -20,6 +24,9 @@ public class DoctorNoteController {
     private final Session session = Session.getInstance();
     private final DataHandler dataHandler = Session.getDataHandler();
 
+    /**
+     * Initializes the doctor ID section and locks the user out if they are not a doctor
+     */
     @FXML
     public void initialize() {
         saveNoteButton.setDisable(!session.isDoctor());
@@ -31,6 +38,11 @@ public class DoctorNoteController {
         }
     }
 
+    /**
+     * Saves the note when valid parameters are given
+     *
+     * @param event the event
+     */
     @FXML
     private void onSavePatientNoteButtonClick(ActionEvent event) {
         if (!session.isDoctor()) {
@@ -57,6 +69,12 @@ public class DoctorNoteController {
         statusLabel.setText("Note saved for " + patient.getName());
     }
 
+    /**
+     * Verifies that note text does not include commas or newline characters
+     *
+     * @param text the text to be verified.
+     * @return {@code true} if valid, {@code false} if not.
+     */
     private boolean validText(String text) {
         return !text.isEmpty()
                 && !text.contains(",")
@@ -64,6 +82,9 @@ public class DoctorNoteController {
                 && !text.contains("\r");
     }
 
+    /**
+     * Clears the text area for the doctor.
+     */
     private void clearNoteFields() {
         recommendationArea.clear();
     }

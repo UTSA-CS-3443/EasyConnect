@@ -7,13 +7,19 @@ import javafx.scene.control.Label;
 import java.time.LocalDate;
 import javafx.fxml.FXML;
 
+/**
+ * This controller manages the doctor dashboard screen.
+ */
 public class DoctorDashboardController {
     private final SceneManager scenes = SceneManager.getInstance(); //Gets the shared SceneManager so this controller can navigate between screens (Quick Actions buttons)
+    private Session session = Session.getInstance();
     @FXML private Label appointmentsLabel;
 
+    /**
+     * Initializes quick action info shown
+     */
     @FXML
     public void initialize() {
-        Session session = Session.getInstance(); //Gets the session containing the logged in user
 
         if (session.isDoctor()) { //Checks if it is a doctor
             Doctor doctor = (Doctor) session.getCurrentUser(); //Assures that the user is treated as a doctor to access appointments
@@ -35,14 +41,23 @@ public class DoctorDashboardController {
         }
     }
 
+    /**
+     * Navigates to the patient lookup screen when the quick action button is clicked.
+     *
+     * @param e the event
+     */
     @FXML
     public void onPatientLookupButtonClick(ActionEvent e) { //Quick Action Button
         scenes.navigateScreen("doctorLookup.fxml"); //Loads patient lookup screen
     }
 
+    /**
+     * Navigates to the doctor note screen when te quick action button is clicked.
+     *
+     * @param e the event
+     */
     @FXML
     public void onNoteButtonClick(ActionEvent e) { //Quick Action Button
         scenes.navigateScreen("doctorNote.fxml"); //Loads write note screen
     }
-
 }

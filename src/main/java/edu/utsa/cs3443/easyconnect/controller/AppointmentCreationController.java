@@ -10,6 +10,7 @@ import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.ArrayList;
@@ -30,6 +31,12 @@ public class AppointmentCreationController {
     User chosenUser;
     private Session session = Session.getInstance();
     private DataHandler dataHandler = Session.getDataHandler();
+
+    /**
+     * Initializes the selections the user can make for scheduling appointments.
+     * Blocks days that have already passed, and restricts doctors to only see patients
+     * and patients to only see doctors.
+     */
     @FXML
     public void initialize() {
 
@@ -59,6 +66,9 @@ public class AppointmentCreationController {
         });
     }
 
+    /**
+     * Updates the selection abilities based on the chosen user
+     */
     @FXML
     private void updateDates() {
         int i = userChoiceBox.getSelectionModel().getSelectedIndex();
@@ -72,6 +82,10 @@ public class AppointmentCreationController {
         errorMsg.setText("");
     }
 
+    /**
+     * Updates the time box with available appointment times based on the chosen date.
+     * If no date os chosen, it locks this box until one is.
+     */
     @FXML
     private void updateTimes() {
         timeBox.getItems().clear();
@@ -113,8 +127,14 @@ public class AppointmentCreationController {
         }
     }
 
+    /**
+     * Creates an apppointment using the given parameters chosen by the user
+     * Adds the appointment to the calendar afterward.
+     *
+     * @param e the event
+     */
     @FXML
-    public void createAppointment(ActionEvent e) {
+    public void createAppointment(ActionEvent e) throws IOException {
         if (dateBox.getValue() == null || timeBox.getValue() == null) {
             errorMsg.setText("Please choose a person, date, and time.");
             return;
@@ -142,8 +162,7 @@ public class AppointmentCreationController {
         if(!doctor.getAppointments().contains(appointment)) {
             doctor.getAppointments().add(appointment);
         }
-        dataHandler.save();
+        dataHandler.saveAppointments();
         ((Stage) ((Node) e.getSource()).getScene().getWindow()).close();
-
     }
 }

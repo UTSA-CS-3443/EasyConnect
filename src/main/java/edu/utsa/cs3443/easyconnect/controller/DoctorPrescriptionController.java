@@ -12,6 +12,10 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import java.io.IOException;
 
+/**
+ * This controller allows doctors to prescribe patients with medication.
+ * There are fields for a patient, medication name, frequency, and dosage.
+ */
 public class DoctorPrescriptionController {
     @FXML private TextField patientTextField;
     @FXML private TextField doctorIdField;
@@ -24,6 +28,9 @@ public class DoctorPrescriptionController {
     private final Session session = Session.getInstance();
     private final DataHandler dataHandler = Session.getDataHandler();
 
+    /**
+     * Initializes the doctor ID field and locks out the user if they are not a doctor.
+     */
     @FXML
     public void initialize() {
         savePrescriptionButton.setDisable(!session.isDoctor());
@@ -35,6 +42,12 @@ public class DoctorPrescriptionController {
         }
     }
 
+    /**
+     * Handles saving the prescription when the button is clicked.
+     * Verifies all fields are valid and the user is a doctor before continuing
+     *
+     * @param event the event
+     */
     @FXML
     public void handlePrescribe(ActionEvent event) {
         if (!session.isDoctor()) {
@@ -90,6 +103,12 @@ public class DoctorPrescriptionController {
         }
     }
 
+    /**
+     * Verifies the given text includes no comma or newline characters.
+     *
+     * @param text the given text
+     * @return returns {@code true} if valid, {@code false} if not.
+     */
     private boolean validText(String text) {
         return !text.isEmpty()
                 && !text.contains(",")

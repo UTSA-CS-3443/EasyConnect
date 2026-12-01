@@ -12,6 +12,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
 import java.util.ArrayList;
 
+/**
+ * This screen allows patients to fill out a medical record form and update their information.
+ * They can update symptoms, current medications, and their medical history
+ */
 public class PatientFormController {
     @FXML private VBox symptomList;
     @FXML private VBox medicalHistoryList;
@@ -28,6 +32,9 @@ public class PatientFormController {
     DataHandler dataHandler = Session.getInstance().getDataHandler();
     private Patient currPatient;
 
+    /**
+     * Initializes the fields with information already stored.
+     */
     @FXML
     public void initialize() {
 
@@ -54,6 +61,12 @@ public class PatientFormController {
 
     }
 
+    /**
+     * Checks if the provided medical record is empty
+     *
+     * @param record the Medical record to be checked
+     * @return {@code true} if empty, {@code false} if not.
+     */
     private boolean isRecordEmpty(MedicalRecord record) {
         if (record == null) {
             return true;
@@ -61,6 +74,11 @@ public class PatientFormController {
         return record.getSymptoms().isEmpty() && record.getMedications().isEmpty() && record.getMedicalHistory().isEmpty();
     }
 
+    /**
+     * Sets the fields to be changeable.
+     *
+     * @param edit a boolean value. {@code true} to make changeable, {@code false} to make frozen.
+     */
     private void makeEdit(boolean edit){
         symptomInputRow.setVisible(edit);
         symptomInputRow.setManaged(edit);
@@ -72,6 +90,12 @@ public class PatientFormController {
         saveButton.setManaged(edit);
     }
 
+    /**
+     * Creates a custom label with CSS styling using provided text.
+     *
+     * @param text the text for the label
+     * @return a custom label with the provided text
+     */
     private Label customLabel(String text) {
         Label label = new Label("• " + text);
         label.setWrapText(true);
@@ -79,6 +103,9 @@ public class PatientFormController {
         return label;
     }
 
+    /**
+     * Adds a symptom when the button is pressed.
+     */
     @FXML
     public void onAddSymptom(){
         String line = symptomInput.getText().trim();
@@ -87,6 +114,10 @@ public class PatientFormController {
             symptomInput.clear();
         }
     }
+
+    /**
+     * Adds a medication when the button is pressed.
+     */
     @FXML
     public void onAddMedication(){
         String line = medicationInput.getText().trim();
@@ -96,6 +127,9 @@ public class PatientFormController {
         }
     }
 
+    /**
+     * Adds a section to the medical history when the button is pressed.
+     */
     @FXML
     void onAddHistory(){
         String line = historyInput.getText().trim();
@@ -105,6 +139,12 @@ public class PatientFormController {
         }
     }
 
+    /**
+     * Takes the values present in one of the sections and returns them as a list.
+     *
+     * @param vBox the container to be checked.
+     * @return a list of the values found.
+     */
     private ArrayList<String> grabItems(VBox vBox){
         ArrayList<String> items = new ArrayList<>();
         for(Node node : vBox.getChildren()){
@@ -119,6 +159,10 @@ public class PatientFormController {
         return items;
     }
 
+    /**
+     * Saves the record when the save record button is pressed.
+     * Updates the info for the current patient with the newly provided info as well.
+     */
     @FXML public void onSaveRecord(){
         if (currPatient == null) {
             return;
