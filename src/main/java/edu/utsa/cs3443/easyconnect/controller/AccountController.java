@@ -5,7 +5,9 @@ import edu.utsa.cs3443.easyconnect.model.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 
-
+/**
+ * This screen
+ */
 public class AccountController {
     @FXML private Label nameLabel;
     @FXML private Label idTitleLabel;

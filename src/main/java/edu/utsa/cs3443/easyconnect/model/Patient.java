@@ -137,9 +137,8 @@ public class Patient extends User implements toCSV {
      * @return the CSV-formatted string
      */
     public String toCSV(){
-        //id,userType,name,password,email,address,gender,dateOfBirth,phoneNumber,balance
-        double balance = (payment == null) ? 0.0 : payment.getAmount();
-        return getId() + ",patient," + getName() + "," + getPassword() + "," + getEmail() + "," + getAddress() + "," + getGender() + "," + getDateOfBirth() + "," + getPhoneNumber() + "," + balance;
+        //id,userType,name,password,email,address,gender,dateOfBirth,phoneNumber
+        return getId() + ",patient," + getName() + "," + getPassword() + "," + getEmail() + "," + getAddress() + "," + getGender() + "," + getDateOfBirth() + "," + getPhoneNumber();
     }
 
     /**

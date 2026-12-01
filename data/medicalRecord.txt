@@ -28,7 +28,12 @@ MEDICAL RECORD
 - 
 
      CURRENT MEDICATIONS
-
+90mcg
+ 3
+81mg
+ 1
+20mg
+ 1
      CURRENT SYMPTOMS
 - cough
 

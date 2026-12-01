@@ -13,56 +13,12 @@ public class PatientDashboardController {
     @FXML private Label paymentDueLabel;
     @FXML private Label paymentAmountLabel;
 
+    private Session session;
+
     @FXML
     public void initialize(){
-        Session session = Session.getInstance();
-
-        if(session.isPatient()){
-            Patient patient = (Patient) session.getCurrentUser();
-            Appointment firstAppointment = patient.getFirstAppointment();
-
-            if(firstAppointment != null){
-                String date = firstAppointment.getDate();
-                appointmentsLabel.setText(date);
-            }
-            else if (firstAppointment == null){
-                appointmentsLabel.setText("No appointments");
-            }
-
-            Medication FirstMedication = patient.getFirstMedication();
-            if(FirstMedication != null){
-                String medicationName =  FirstMedication.getName() + "...";
-                medicationsLabel.setText(medicationName);
-            }
-            else if(FirstMedication == null){
-                medicationsLabel.setText("No medications");
-            }
-         /*
-         Finish the payment label
-          */
-            String today = LocalDate.now().toString();
-            Payment payment = patient.getPayment();
-            if(payment != null){
-                String date = payment.getDate();
-                System.out.println(today);
-                System.out.println(date);
-                if(today.compareTo(date) <= 0) {
-                    String amount = "" + payment.getAmount();
-                    paymentAmountLabel.setText(amount);
-                    paymentDueLabel.setText(date);
-                }
-                else{
-                    String amount = "" + payment.getAmount();
-                    paymentAmountLabel.setText(amount);
-                    paymentDueLabel.setText("PAYMENT OVERDUE");
-                }
-            }
-            else if(payment == null){
-                paymentAmountLabel.setText("0.0");
-                paymentDueLabel.setText("No payment due");
-            }
-
-        }
+        session = Session.getInstance();
+        showQuickActions();
     }
 
     @FXML
@@ -74,5 +30,48 @@ public class PatientDashboardController {
         sceneManager.navigateScreen("appointments.fxml");
     }
 
+    private void showQuickActions() {
+        Patient patient = (Patient) session.getCurrentUser();
+        Appointment firstAppointment = patient.getFirstAppointment();
 
+        if(firstAppointment != null){
+            String date = firstAppointment.getDate();
+            appointmentsLabel.setText(date);
+        }
+        else {
+            appointmentsLabel.setText("No appointments");
+        }
+
+        Medication FirstMedication = patient.getFirstMedication();
+        if(FirstMedication != null){
+            String medicationName =  FirstMedication.getName() + "...";
+            medicationsLabel.setText(medicationName);
+        }
+        else {
+            medicationsLabel.setText("No medications");
+        }
+
+        Payment payment = patient.getPayment();
+
+        if(payment != null && payment.getAmount() > 0) {
+            System.out.println("comparing");
+            String date = payment.getDate();
+            String today = LocalDate.now().toString();
+            if(today.compareTo(date) <= 0) {
+                String amount = "" + payment.getAmount();
+                paymentAmountLabel.setText(amount);
+                paymentDueLabel.setText(date);
+            }
+            else{
+                String amount = "" + payment.getAmount();
+                paymentAmountLabel.setText(amount);
+                paymentDueLabel.setText("PAYMENT OVERDUE");
+            }
+        }
+        else {
+            System.out.println("no payments");
+            paymentAmountLabel.setText("0.0");
+            paymentDueLabel.setText("No Payments Due");
+        }
+    }
 }
