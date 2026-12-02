@@ -1,5 +1,5 @@
 # EasyConnect
-![Logo](src\main\resources\edu\utsa\cs3443\easyconnect\assets\Logo.png)
+![Logo](src/main/resources/edu/utsa/cs3443/easyconnect/assets/Logo.png)
 ### Overview
 EasyConnect is a JavaFX application built for clinics, with the goal of streamlining patient management and interactions between doctors and patients.
 
@@ -13,11 +13,11 @@ Some of the features EasyConnect provides include:
 - A full calendar display showing upcoming and past appointments, including times and who it is scheduled with. This is for both patients and doctors.
 
 The relationships between classes are detailed here:
-![UML_DIAGRAM](src\main\resources\edu\utsa\cs3443\easyconnect\assets\FINAL_APProjectUML.png)
+![UML_DIAGRAM](src/main/resources/edu/utsa/cs3443/easyconnect/assets/FINAL_APProjectUML.png)
 
 The main app is comprised of a side bar and a window for the different screens. The side bar serves as a navigation tool for moving between the screensfor patients and doctors. 
 
-![Basic Screen](src\main\resources\edu\utsa\cs3443\easyconnect\assets\img.png)
+![Basic_Screen](src/main/resources/edu/utsa/cs3443/easyconnect/assets/img.png)
 
 ### Instructions for running
 Our project has the following dependencies:
