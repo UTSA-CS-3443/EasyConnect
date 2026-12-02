@@ -1,7 +1,5 @@
 package edu.utsa.cs3443.easyconnect.controller;
 import javafx.fxml.FXML;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
 import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.layout.VBox;
@@ -13,7 +11,7 @@ import java.util.HashMap;
 /**
  * Controls the navigation menu on the sidebar.
  */
-public class sideBarController {
+public class SideBarController {
 
     private final ToggleGroup toggleGroup = new ToggleGroup();
     @FXML private VBox menu;

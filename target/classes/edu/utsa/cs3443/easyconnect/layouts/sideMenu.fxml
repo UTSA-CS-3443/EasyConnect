@@ -6,7 +6,7 @@
 <?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox alignment="TOP_CENTER" prefWidth="170" spacing="14" styleClass="sidebar" stylesheets="@../stylesheets/sidebar.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.easyconnect.controller.sideBarController">
+<VBox alignment="TOP_CENTER" prefWidth="170" spacing="14" styleClass="sidebar" stylesheets="@../stylesheets/sidebar.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="edu.utsa.cs3443.easyconnect.controller.SideBarController">
     <padding>
         <Insets bottom="14" left="10" right="10" top="12" />
     </padding>

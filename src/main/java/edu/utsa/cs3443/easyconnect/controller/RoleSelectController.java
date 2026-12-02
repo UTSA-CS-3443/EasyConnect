@@ -4,7 +4,7 @@ import javafx.fxml.FXML;
 /**
  * Allows the current user to navigate to the patient login or doctor login screens.
  */
-public class roleSelectController {
+public class RoleSelectController {
 
     private final SceneManager scenes = SceneManager.getInstance();
 
