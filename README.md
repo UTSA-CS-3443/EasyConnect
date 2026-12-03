@@ -50,7 +50,4 @@ To run EasyConnect:
 The Medical Record class and patient medical history input screen does not really work very well. 
 
 ### Contributors
-Brendan DeFillippo
-Braulio Pena
-Christopher Chilek
-Nicholas Ortiz
+Brendan DeFillippo, Braulio Pena, Christopher Chilek, Nicholas Ortiz
